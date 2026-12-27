@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evaluar errores de los agentes"
+  short_description: "Convierte errores repetidos del agente en casos de prueba"
+  default_prompt: "$evaluar-agentes Convierte un error recurrente del agente en una evaluación reproducible."

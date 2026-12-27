@@ -1,0 +1,4 @@
+interface:
+  display_name: "Detectar código sobrante"
+  short_description: "Busca duplicados y comprueba si aún se usan"
+  default_prompt: "$detectar-codigo-sobrante Busca código que podría sobrar y dime qué se rompería si lo quito."

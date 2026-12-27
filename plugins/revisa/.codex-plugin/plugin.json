@@ -1,0 +1,20 @@
+{
+  "name": "revisa",
+  "version": "1.0.0",
+  "description": "Diez skills en español para investigar lentitud, costos, pruebas, código sobrante y errores recurrentes en proyectos de software.",
+  "author": { "name": "KaizenTrick" },
+  "homepage": "https://github.com/kaizentrick/codex-skills-es",
+  "repository": "https://github.com/kaizentrick/codex-skills-es",
+  "license": "MIT",
+  "keywords": ["codex", "skills", "español", "rendimiento", "pruebas"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Revisa tu proyecto",
+    "shortDescription": "Diez revisiones de código y flujos de trabajo en español",
+    "longDescription": "Encuentra qué hace lenta tu aplicación, qué pruebas protegen de errores reales y qué código podría sobrar. Empieza con un diagnóstico y decide qué cambiar según la evidencia y el riesgo.",
+    "developerName": "KaizenTrick",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "defaultPrompt": "Revisa el proyecto en busca de código que podría sobrar. Muéstrame las referencias, qué podría romperse y cómo comprobarlo sin modificar archivos."
+  }
+}

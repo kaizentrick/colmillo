@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conservar el historial de los agentes"
+  short_description: "Comprueba si se conservan seis meses de sesiones"
+  default_prompt: "$conservar-historial Revisa cuánto historial se conserva en este equipo y qué está sin confirmar."

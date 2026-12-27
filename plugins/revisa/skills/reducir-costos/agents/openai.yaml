@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reducir costos de la aplicación"
+  short_description: "Estima el costo de consultas, tráfico y tareas repetidas"
+  default_prompt: "$reducir-costos Busca consultas repetidas y estima su costo con los datos disponibles."

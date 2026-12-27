@@ -1,0 +1,4 @@
+interface:
+  display_name: "Acelerar la integración continua"
+  short_description: "Calcula qué etapa alarga la espera para integrar cambios"
+  default_prompt: "$acelerar-ci Encuentra el paso que retrasa la integración y estima el ahorro mensual."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ordenar pendientes de GitHub"
+  short_description: "Revisa reportes y propuestas de cambio antes de cerrar"
+  default_prompt: "$ordenar-github Clasifica los pendientes abiertos y señala duplicados sin cerrar ni comentar nada."

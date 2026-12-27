@@ -1,0 +1,4 @@
+interface:
+  display_name: "Medir esperas de herramientas"
+  short_description: "Calcula cuánto tiempo se pierde esperando herramientas"
+  default_prompt: "$medir-esperas Identifica qué herramientas me hacen esperar más y qué podría acelerar."

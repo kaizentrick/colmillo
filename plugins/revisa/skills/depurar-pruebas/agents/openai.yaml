@@ -1,0 +1,4 @@
+interface:
+  display_name: "Depurar las pruebas"
+  short_description: "Distingue pruebas útiles, inestables y redundantes"
+  default_prompt: "$depurar-pruebas Revisa qué pruebas detectan errores reales y cuáles conviene ajustar."

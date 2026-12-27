@@ -1,0 +1,4 @@
+interface:
+  display_name: "Medir CPU y memoria"
+  short_description: "Investiga qué satura el equipo al trabajar en paralelo"
+  default_prompt: "$medir-recursos Investiga por qué el equipo se satura al correr dos tareas a la vez."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Acelerar la aplicación"
+  short_description: "Localiza y mide el paso más lento de una operación"
+  default_prompt: "$acelerar-app Investiga qué retrasa la pantalla inicial y cómo medir una mejora."

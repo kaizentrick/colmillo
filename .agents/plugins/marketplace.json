@@ -1,0 +1,20 @@
+{
+  "name": "kaizentrick-es",
+  "interface": {
+    "displayName": "KaizenTrick en español"
+  },
+  "plugins": [
+    {
+      "name": "revisa",
+      "source": {
+        "source": "local",
+        "path": "./plugins/revisa"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
