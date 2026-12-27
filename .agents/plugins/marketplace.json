@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "revisa",
+      "name": "colmillo",
       "source": {
         "source": "local",
-        "path": "./plugins/revisa"
+        "path": "./plugins/colmillo"
       },
       "policy": {
         "installation": "AVAILABLE",

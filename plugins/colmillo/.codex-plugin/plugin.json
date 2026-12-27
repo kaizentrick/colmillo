@@ -1,0 +1,32 @@
+{
+  "name": "colmillo",
+  "version": "1.1.0",
+  "description": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero.",
+  "author": {
+    "name": "KaizenTrick"
+  },
+  "homepage": "https://github.com/kaizentrick/colmillo",
+  "repository": "https://github.com/kaizentrick/colmillo",
+  "license": "MIT",
+  "keywords": [
+    "español",
+    "auditoría",
+    "rendimiento",
+    "pruebas",
+    "costos"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Colmillo",
+    "shortDescription": "Revisa tu app y descubre qué conviene mejorar primero",
+    "longDescription": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero.",
+    "developerName": "KaizenTrick",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": "Revisa mi app y explícame qué funciona, qué falla y qué conviene mejorar primero. No cambies nada.",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

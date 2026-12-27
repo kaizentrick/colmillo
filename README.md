@@ -1,135 +1,166 @@
-# 10 skills para Codex en español
+<img src="plugins/colmillo/assets/icon.png" width="96" alt="Tigre dientes de sable de Colmillo">
 
-¿Borrarías una función que nadie parece usar? Puede que una tarea nocturna la llame por nombre. Una de estas skills le pide a Codex que busque esa evidencia antes de sugerir que la quites.
+# Colmillo
 
-Una **skill** es una guía que Codex puede reutilizar. Tú le dices qué quieres revisar y en qué parte de tu proyecto. La guía le indica qué buscar, cómo comprobarlo y qué explicarte al final.
+**Revisa tu app y descubre qué conviene arreglar primero.** Funciona en español con Claude Code y Codex.
 
-KaizenTrick adaptó las diez ideas del [hilo de Theo en X](https://x.com/theo/status/2136193752117252340) para usarlas en Codex. Puedes [probar una](#prueba-una-en-dos-mensajes), [elegir según tu problema](#cuál-me-conviene) o [instalar las diez](#instalar-las-diez).
+Puedes empezar aunque nunca hayas programado y tu app parezca funcionar bien. Abre el proyecto y usa `auditar`. Colmillo revisa para qué sirve tu app, sigue los pasos que daría una persona al usarla y te explica dónde podría atorarse.
 
-## Prueba una en dos mensajes
+La primera revisión es de solo lectura. Te dice qué pudo comprobar, qué quedó pendiente y cómo saber si una mejora realmente funciona.
 
-**1.** Abre Codex en el proyecto que quieres revisar. Copia este mensaje en el chat de Codex.
+**[Instalar en Claude Code](#claude-code) · [Instalar en Codex](#codex) · [Usar Claude en la web](#claude-en-la-web) · [Ver las 10 revisiones](#las-10-revisiones)**
 
-```text
-$skill-installer Instala solo esta skill desde GitHub para mi usuario. Si ya existe, consérvala.
-https://github.com/kaizentrick/codex-skills-es/tree/main/plugins/revisa/skills/detectar-codigo-sobrante
-```
+## Cómo empezar
 
-**2.** Cuando termine, escribe `$` para buscar la skill o pega este ejemplo. Si todavía no aparece, reinicia Codex y abre el proyecto de nuevo.
+Elige la herramienta que ya usas. Solo necesitas instalar Colmillo una vez. Después, abre la carpeta de tu app y pide la revisión en el chat.
 
-```text
-$detectar-codigo-sobrante Revisa el código que muestra la lista de productos. Dime qué parece sobrar, dónde se usa y qué podría romperse si lo quito. No cambies archivos.
-```
+### Claude Code
 
-Cambia «la lista de productos» por algo de tu proyecto, como el inicio de sesión, un formulario o la carpeta de pruebas.
-
-**Ejemplo de respuesta con datos ficticios**
-
-> Conservaría `actualizarCatalogo()`. Ningún archivo la importa, pero `tareas.yml` la ejecuta cada noche. Quitarla dejaría los precios sin actualizar. En cambio, hay dos funciones que calculan el mismo descuento. Antes de juntarlas, probaría qué pasa cuando el cupón vence hoy.
-
-Ese resultado te permite decidir qué revisar primero. La instalación por sí sola no ejecuta una auditoría.
-
-## ¿Cuál me conviene?
-
-Elige una fila y abre el nombre para leer sus instrucciones. Los números enlazan a las publicaciones originales de Theo.
-
-| Idea | Lo que te pasa | Skill y resultado que puedes pedir |
-| --- | --- | --- |
-| [01](https://x.com/theo/status/2136193754206015597) | Desaparecen sesiones antiguas. | [`$conservar-historial`](plugins/revisa/skills/conservar-historial/SKILL.md) revisa qué se conserva y si alcanza para seis meses. |
-| [02](https://x.com/theo/status/2136193755938222190) | La computadora se traba con varias tareas. | [`$medir-recursos`](plugins/revisa/skills/medir-recursos/SKILL.md) localiza qué consume CPU y memoria y propone cuánto trabajo hacer a la vez. |
-| [03](https://x.com/theo/status/2136193757372686745) | Codex pasa mucho tiempo esperando. | [`$medir-esperas`](plugins/revisa/skills/medir-esperas/SKILL.md) calcula qué comandos o herramientas retrasan más la sesión. |
-| [04](https://x.com/theo/status/2136193758953976207) | La app tarda en abrir o responder. | [`$acelerar-app`](plugins/revisa/skills/acelerar-app/SKILL.md) identifica el paso lento y cómo medir una mejora. |
-| [05](https://x.com/theo/status/2136193760891724100) | El agente repite el mismo error. | [`$evaluar-agentes`](plugins/revisa/skills/evaluar-agentes/SKILL.md) convierte el incidente en una prueba que puedes repetir. |
-| [06](https://x.com/theo/status/2136193762397438207) | Sospechas que hay código de más. | [`$detectar-codigo-sobrante`](plugins/revisa/skills/detectar-codigo-sobrante/SKILL.md) busca duplicados y usos indirectos antes de sugerir un recorte. |
-| [07](https://x.com/theo/status/2136193763924226372) | Subió la factura de servicios. | [`$reducir-costos`](plugins/revisa/skills/reducir-costos/SKILL.md) relaciona consultas, tráfico y tareas con el consumo que podrías evitar. |
-| [08](https://x.com/theo/status/2136193765660610755) | Se acumularon pendientes en GitHub. | [`$ordenar-github`](plugins/revisa/skills/ordenar-github/SKILL.md) separa duplicados, asuntos resueltos y problemas que todavía requieren atención. |
-| [09](https://x.com/theo/status/2136193767246094538) | Hay pruebas que fallan solo a veces. | [`$depurar-pruebas`](plugins/revisa/skills/depurar-pruebas/SKILL.md) distingue pruebas inestables de las que sí detectan errores reales. |
-| [10](https://x.com/theo/status/2136193768747589704) | Cada cambio tarda mucho en validarse. | [`$acelerar-ci`](plugins/revisa/skills/acelerar-ci/SKILL.md) identifica qué etapa de la integración continua retrasa al equipo y estima el ahorro mensual. |
-
-## Instalar las diez
-
-Elige **una** forma de instalación para evitar duplicados. Si probaste una skill suelta, puedes completar la colección con el primer método.
-
-### Desde el chat de Codex
-
-Copia el bloque completo. El instalador de Codex descarga las carpetas de las skills. No necesitas clonar el repositorio a mano.
+Pega este comando en el chat de Claude Code.
 
 ```text
-$skill-installer Instala para mi usuario las 10 skills de https://github.com/kaizentrick/codex-skills-es. Busca las subcarpetas de plugins/revisa/skills/ que contienen SKILL.md y pasa cada ruta al instalador. Conserva las que ya tenga. Verifica cuántas quedaron disponibles sin ejecutar las revisiones.
+/plugin install colmillo --marketplace kaizentrick/colmillo
 ```
 
-### Como paquete desde la terminal
+Cuando termine, escribe `/reload-plugins` o inicia una sesión nueva. Luego pega esto.
 
-Si usas la CLI de Codex con soporte para plugins y tienes Git, puedes instalar el paquete completo con estos dos comandos.
-
-```sh
-codex plugin marketplace add kaizentrick/codex-skills-es
-codex plugin add revisa@kaizentrick-es
+```text
+/colmillo:auditar
 ```
 
-Con el paquete, Codex añade `revisa:` a los nombres. Por ejemplo, `$acelerar-app` se convierte en `$revisa:acelerar-app`. Puedes quitar el paquete con `codex plugin remove revisa@kaizentrick-es`.
+### Codex
+
+Si usas la app de Codex, puedes pedirle que instale el paquete. Copia este mensaje en el chat.
+
+```text
+Instala el plugin Colmillo de https://github.com/kaizentrick/colmillo para mi usuario. Usa la CLI de Codex para agregar kaizentrick/colmillo como marketplace e instalar colmillo@kaizentrick-es. Si ya lo tengo, verifica que esté activo. Confirma que aparece la skill colmillo:auditar. No cambies mi proyecto.
+```
 
 <details>
-<summary>Instalación manual para un solo proyecto, sin usar la terminal</summary>
+<summary>Si usas Codex desde la terminal, ejecuta estos dos comandos</summary>
 
-1. [Descarga el ZIP](https://github.com/kaizentrick/codex-skills-es/archive/refs/heads/main.zip) y descomprímelo.
-2. Abre la carpeta `plugins/revisa/skills`. Copia las carpetas de las skills que elijas dentro de `.agents/skills/` en la raíz de tu proyecto. Conserva cualquier carpeta existente del mismo nombre.
-3. Comprueba que la ruta quede como `.agents/skills/acelerar-app/SKILL.md`. Conserva también la carpeta `agents` de cada skill. Abre ese proyecto en Codex.
+```sh
+codex plugin marketplace add kaizentrick/colmillo
+codex plugin add colmillo@kaizentrick-es
+```
 
 </details>
 
-## Ejemplos para copiar
-
-Elige uno y cambia el contexto por el tuyo. Los ejemplos usan los nombres de las skills instaladas por separado.
+Abre una conversación en tu proyecto y pega esto. Si la skill aún no aparece, reinicia Codex.
 
 ```text
-$conservar-historial ¿Qué historial de mis agentes se conserva en este equipo? Revisa solo fechas y configuración. No cambies nada.
+$colmillo:auditar
 ```
+
+### Claude en la web
+
+1. [Descarga Colmillo para Claude](https://github.com/kaizentrick/colmillo/releases/download/v1.1.0/colmillo.zip). Deja el ZIP tal como está.
+2. En [Plugins de Claude](https://claude.ai/plugins), elige **Añadir → Subir plugin** (*Add → Upload plugin*) y selecciona el ZIP. Si tu cuenta solo ofrece subir una skill, usa [la auditoría individual](https://github.com/kaizentrick/colmillo/releases/download/v1.1.0/auditar.zip).
+3. Abre un chat, comparte lo que quieras revisar y escribe «Usa Colmillo para revisar mi app. Explícame qué mejorarías primero y por qué».
+
+Claude en la web solo puede revisar lo que le compartas o pueda abrir. Puedes empezar con capturas sin datos personales, un enlace público o archivos del proyecto. Evita subir contraseñas, claves o información de clientes.
+
+## Qué vas a recibir
+
+Colmillo te explica qué revisó, qué funcionó y qué le dio motivos para recomendar un cambio. Ordena hasta tres prioridades por su efecto en las personas que usan tu app. Si falta información para confirmar un problema, te dice cómo comprobarlo.
+
+**Prueba con una app de citas ficticia**
+
+> El formulario dice «Cita confirmada» incluso cuando ya no hay lugares. Una persona podría ir hasta el negocio sin tener cita. Empezaría por mostrar la respuesta real del sistema y conservar el correo cuando falle el envío. Para comprobarlo, simula tres casos distintos. La solicitud queda pendiente, se agotan los lugares o falla el servicio.
+
+Tú decides si quieres aplicar algún cambio. Puedes pedirle al asistente que corrija solo el primer punto, lo pruebe y te enseñe el resultado antes de publicar.
+
+## Las 10 revisiones
+
+Una **skill** es una guía que Claude Code o Codex sigue para hacer una tarea. [`auditar`](plugins/colmillo/skills/auditar/SKILL.md) es el punto de partida. Estas diez guías sirven para profundizar en un tema. Cada nombre abre las instrucciones completas.
+
+| Skill | Para qué sirve | Qué puede hacer |
+| --- | --- | --- |
+| [`acelerar-app`](plugins/colmillo/skills/acelerar-app/SKILL.md) | Mejorar la velocidad de la app. | Medir tiempos de carga, localizar el paso que retrasa una acción y comparar el resultado antes y después de un cambio. |
+| [`reducir-costos`](plugins/colmillo/skills/reducir-costos/SKILL.md) | Encontrar gastos que se pueden evitar. | Detectar consultas repetidas, transferencias de datos y tareas innecesarias. Estimar el ahorro cuando hay datos de consumo y tarifas. |
+| [`detectar-codigo-sobrante`](plugins/colmillo/skills/detectar-codigo-sobrante/SKILL.md) | Simplificar el proyecto sin perder funciones. | Encontrar duplicados, rastrear usos indirectos y explicar qué podría dejar de funcionar si se quita una parte. |
+| [`depurar-pruebas`](plugins/colmillo/skills/depurar-pruebas/SKILL.md) | Mejorar las pruebas que detectan errores. | Identificar pruebas que fallan de forma intermitente, distinguir las repetidas y comprobar cuáles protegen funciones importantes. |
+| [`acelerar-ci`](plugins/colmillo/skills/acelerar-ci/SKILL.md) | Reducir la espera al validar cambios. | Revisar las comprobaciones automáticas, identificar tareas que pueden correr al mismo tiempo y estimar el ahorro mensual. |
+| [`ordenar-github`](plugins/colmillo/skills/ordenar-github/SKILL.md) | Priorizar el trabajo pendiente en GitHub. | Revisar reportes y propuestas de cambio, agrupar duplicados y detectar asuntos resueltos. Solicita aprobación antes de comentar o cerrar. |
+| [`medir-recursos`](plugins/colmillo/skills/medir-recursos/SKILL.md) | Evitar que la computadora se sature. | Comparar el uso de procesador y memoria, localizar procesos duplicados y calcular cuántas tareas conviene ejecutar a la vez. |
+| [`medir-esperas`](plugins/colmillo/skills/medir-esperas/SKILL.md) | Reducir el tiempo que el asistente pasa esperando. | Medir cuánto tardan sus herramientas, identificar pasos repetidos y distinguir qué esperas realmente retrasan el trabajo. |
+| [`evaluar-agentes`](plugins/colmillo/skills/evaluar-agentes/SKILL.md) | Evitar que el asistente repita los mismos errores. | Convertir fallos anteriores en pruebas con datos ficticios, reproducirlos y comparar cambios en las instrucciones o herramientas. |
+| [`conservar-historial`](plugins/colmillo/skills/conservar-historial/SKILL.md) | Saber cuánto tiempo se conserva el historial de trabajo. | Revisar las reglas de cada herramienta, contrastarlas con las fechas disponibles y señalar qué conviene ajustar para conservar las sesiones. |
+
+### Cómo pedir una revisión específica
+
+Escribe el nombre de la skill después de `/colmillo:` en Claude Code o de `$colmillo:` en Codex. Puedes agregar qué parte de tu proyecto te interesa.
+
+**En Claude Code**
 
 ```text
-$medir-recursos Cuando corro dos tareas a la vez, mi computadora se traba. ¿Cómo compruebo si falta memoria o se satura el procesador?
+/colmillo:acelerar-app Revisa cuánto tarda en abrir la pantalla principal. Antes de tocar el código, dime qué pudiste medir.
 ```
+
+**En Codex**
 
 ```text
-$medir-esperas Revisa los tiempos disponibles de este proyecto. ¿Qué herramienta me hizo esperar más esta semana?
+$colmillo:acelerar-app Revisa cuánto tarda en abrir la pantalla principal. Antes de tocar el código, dime qué pudiste medir.
 ```
 
-```text
-$acelerar-app Al abrir el catálogo, los productos tardan en aparecer. ¿Qué parte del recorrido debería medir primero?
-```
+<details>
+<summary>Ver una petición por cada skill para copiar en el chat</summary>
 
-```text
-$evaluar-agentes Codex edita el archivo generado y pierdo el cambio al compilar. Diseña una prueba que detecte ese error.
-```
+Sustituye el nombre de la skill en los comandos anteriores y agrega la petición de tu elección.
 
-```text
-$detectar-codigo-sobrante Revisa si los dos cálculos del descuento hacen lo mismo. Busca un caso donde den resultados distintos.
-```
+- `conservar-historial` · ¿Qué historial de mis agentes se conserva en este equipo? Revisa solo fechas y configuración. No cambies nada.
+- `medir-recursos` · Cuando corro dos tareas a la vez, mi computadora se traba. ¿Cómo compruebo si falta memoria o se satura el procesador?
+- `medir-esperas` · Revisa los tiempos disponibles de este proyecto. ¿Qué herramienta me hizo esperar más esta semana?
+- `acelerar-app` · Al abrir el catálogo, los productos tardan en aparecer. ¿Qué parte del recorrido debería medir primero?
+- `evaluar-agentes` · El asistente edita el archivo generado y pierdo el cambio al compilar. Diseña una prueba que detecte ese error.
+- `detectar-codigo-sobrante` · Revisa si los dos cálculos del descuento hacen lo mismo. Busca un caso donde den resultados distintos.
+- `reducir-costos` · Cada pedido dispara varias consultas. ¿Cuáles se podrían evitar y qué datos faltan para calcular el ahorro?
+- `ordenar-github` · Revisa los reportes y las propuestas de cambio abiertas. ¿Cuáles están resueltos y cuáles bloquean a usuarios? No cierres ni comentes nada.
+- `depurar-pruebas` · La prueba de fechas falla algunos lunes. ¿Qué comportamiento protege y cómo puedo reproducir el fallo?
+- `acelerar-ci` · Revisa las validaciones que corren al subir un cambio. ¿Qué paso tarda más y cuánto ahorraríamos si lo aceleramos?
 
-```text
-$reducir-costos Cada pedido dispara varias consultas. ¿Cuáles se podrían evitar y qué datos faltan para calcular el ahorro?
-```
+</details>
 
-```text
-$ordenar-github Revisa los reportes y las propuestas de cambio abiertas. ¿Cuáles están resueltos y cuáles bloquean a usuarios? No cierres ni comentes nada.
-```
+## Alcance y permisos
 
-```text
-$depurar-pruebas La prueba de fechas falla algunos lunes. ¿Qué comportamiento protege y cómo puedo reproducir el fallo?
-```
+Colmillo usa las herramientas que ya tienes. Una captura permite revisar lo que se ve en pantalla. Para medir tiempos se necesita una ejecución o registros. Para calcular dinero hacen falta precios y consumo. Si no das acceso a GitHub, también puedes compartir una lista de pendientes sin información privada.
 
-```text
-$acelerar-ci Revisa las validaciones que corren al subir un cambio. ¿Qué paso tarda más y cuánto ahorraríamos si lo aceleramos?
-```
+La auditoría general no modifica el proyecto. Las revisiones especializadas pueden ayudarte a aplicar cambios si se lo pides. La instalación no concede acceso adicional a tus cuentas. Puedes limitar la revisión desde los permisos de tu herramienta.
 
-## ¿Qué acceso necesitan?
+<details>
+<summary>Instalar una sola skill o usarla en un único proyecto</summary>
 
-- **Para empezar**, basta con abrir tu proyecto en Codex. Las skills son instrucciones de texto y metadatos. No incluyen scripts de instalación, conectores ni credenciales.
-- **Para medir**, algunas necesitan registros de tiempos, datos de uso o acceso de lectura a GitHub. Si faltan, pide que distinga lo observado de lo que todavía falta comprobar. Evita compartir conversaciones privadas, tokens o facturas completas.
-- **Para cambiar algo**, indica el alcance. Por ejemplo, «Aplica solo el primer ajuste en local y corre la prueba relacionada. Muéstrame la diferencia». Si quieres limitar la revisión, usa los permisos de solo lectura de tu entorno. Las instrucciones de una skill no sustituyen esos permisos.
+[Descarga el código del repositorio](https://github.com/kaizentrick/colmillo/archive/refs/heads/main.zip) y descomprímelo. En `plugins/colmillo/skills/` encontrarás una carpeta por skill. Copia la que te interese completa a `.claude/skills/` para Claude Code o a `.agents/skills/` para Codex, dentro de tu proyecto. Evita sobrescribir una carpeta existente.
 
-## Créditos
+Una skill suelta se usa sin el prefijo del plugin. Por ejemplo, `/auditar` en Claude Code o `$auditar` en Codex. Evita instalarla dos veces en la misma herramienta.
 
-Adaptación independiente de KaizenTrick inspirada en [Theo](https://x.com/theo/status/2136193752117252340), quien también atribuye la idea de rendimiento a [@tobi](https://x.com/theo/status/2136193758953976207). Los ejemplos son ilustrativos. Los resultados dependen de cada proyecto.
+</details>
 
-[Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills) · [Licencia MIT de esta adaptación](LICENSE)
+<details>
+<summary>Si ya tenías la primera versión de Codex</summary>
+
+Las skills sueltas que ya instalaste conservan sus nombres. Si instalaste el plugin anterior `revisa@kaizentrick-es`, quítalo con `codex plugin remove revisa@kaizentrick-es`. Actualiza el catálogo con `codex plugin marketplace upgrade kaizentrick-es` e instala `codex plugin add colmillo@kaizentrick-es`.
+
+</details>
+
+## De dónde salió Colmillo
+
+KaizenTrick adaptó al español las diez ideas del [hilo de Theo](https://x.com/theo/status/2136193752117252340) y añadió la auditoría general para quienes prefieren empezar sin elegir una revisión. Theo atribuye la idea de rendimiento a [@tobi](https://x.com/theo/status/2136193758953976207).
+
+<details>
+<summary>Las diez publicaciones originales</summary>
+
+- [conservar-historial](https://x.com/theo/status/2136193754206015597)
+- [medir-recursos](https://x.com/theo/status/2136193755938222190)
+- [medir-esperas](https://x.com/theo/status/2136193757372686745)
+- [acelerar-app](https://x.com/theo/status/2136193758953976207)
+- [evaluar-agentes](https://x.com/theo/status/2136193760891724100)
+- [detectar-codigo-sobrante](https://x.com/theo/status/2136193762397438207)
+- [reducir-costos](https://x.com/theo/status/2136193763924226372)
+- [ordenar-github](https://x.com/theo/status/2136193765660610755)
+- [depurar-pruebas](https://x.com/theo/status/2136193767246094538)
+- [acelerar-ci](https://x.com/theo/status/2136193768747589704)
+
+</details>
+
+[Licencia MIT](LICENSE) · [Guía de Codex](https://learn.chatgpt.com/docs/build-skills) · [Guía de Claude Code](https://code.claude.com/docs/en/plugins/install) · [Guía de Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)

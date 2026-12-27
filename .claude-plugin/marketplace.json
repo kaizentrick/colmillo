@@ -1,0 +1,16 @@
+{
+  "name": "kaizentrick-es",
+  "metadata": {
+    "description": "Herramientas de KaizenTrick para revisar proyectos de software en español."
+  },
+  "owner": {
+    "name": "KaizenTrick"
+  },
+  "plugins": [
+    {
+      "name": "colmillo",
+      "source": "./plugins/colmillo",
+      "description": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero."
+    }
+  ]
+}
