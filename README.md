@@ -11,11 +11,13 @@
 
 Se inicia una **auditoría completa**. El primer hilo coordina a los demás y te entrega un resumen en español, un informe por área y las pruebas de cada hallazgo. Los especialistas pueden abrir otros hilos cuando necesitan una segunda opinión.
 
+Con tu permiso, Colmillo puede hacer [correcciones de bajo riesgo](#correcciones-de-bajo-riesgo) en tu proyecto. Para que lo revise sin hacer cambios, agrega `solo lectura` al comando.
+
 **[Instalar en Claude Code](#claude-code) · [Instalar en Codex](#codex) · [Elegir el modo](#modos-de-auditoría) · [Ver las 10 revisiones](#las-10-revisiones) · [Actualizar](#actualizar-colmillo)**
 
 ## Cómo empezar
 
-Necesitas una versión de Claude Code o Codex que permita usar subagentes. Un subagente es otro asistente que se encarga de una parte del trabajo en su propio hilo. Si solo quieres conocer el estado de tu app, agrega `solo lectura` al comando.
+Necesitas una versión de Claude Code o Codex que permita usar subagentes. Un subagente es otro asistente que se encarga de una parte del trabajo en su propio hilo.
 
 ### Claude Code
 
@@ -151,6 +153,14 @@ Sustituye el nombre de la skill en los comandos anteriores y agrega la petición
 </details>
 
 ## Actualizar Colmillo
+
+Pega este mensaje en el chat de Claude Code o Codex.
+
+```text
+Actualiza el plugin Colmillo para mi usuario desde el marketplace kaizentrick-es. Usa los comandos de esta app (Claude Code o Codex). Confirma la versión instalada y verifica que la skill colmillo:auditar esté disponible. No modifiques mi proyecto.
+```
+
+Cuando termine la actualización, abre una sesión nueva.
 
 <details>
 <summary>Ya uso Claude Code</summary>
