@@ -7,6 +7,10 @@ description: Audita en modo de lectura código duplicado, capas innecesarias, ra
 
 Trabaja en modo de solo lectura. Para cada candidato, intenta demostrar que todavía hace falta. La apariencia del código no permite atribuirlo a una IA.
 
+## Trabajo con otros hilos
+
+Cuando haya dudas sobre un candidato, abre un subagente para defender su utilidad y rastrear consumidores que podrían pasar inadvertidos. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo revisar
 
 1. Delimita la carpeta o el proyecto. Enumera archivos fuente y pruebas. Separa dependencias, archivos generados y contenido externo. Revisa completos los archivos dentro del alcance. Si debes hacerlo por lotes, registra los revisados, lo pendiente y dónde retomar.

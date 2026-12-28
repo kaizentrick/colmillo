@@ -2,17 +2,20 @@
 
 # Colmillo
 
-**Revisa tu app y descubre qué conviene arreglar primero.** Funciona en español con Claude Code y Codex.
+**Revisa tu app y descubre qué conviene arreglar primero.** Abre tu proyecto en Claude Code o Codex y escribe un solo comando. Puedes empezar aunque nunca hayas programado y no sepas si hay algo mal.
 
-Puedes empezar aunque nunca hayas programado y tu app parezca funcionar bien. Abre el proyecto y usa `auditar`. Colmillo revisa para qué sirve tu app, sigue los pasos que daría una persona al usarla y te explica dónde podría atorarse.
+| En el chat de… | Escribe esto después de instalar |
+| --- | --- |
+| Claude Code | `/colmillo:auditar` |
+| Codex | `$colmillo:auditar` |
 
-La primera revisión es de solo lectura. Te dice qué pudo comprobar, qué quedó pendiente y cómo saber si una mejora realmente funciona.
+Se inicia una **auditoría completa**. El primer hilo coordina a los demás y te entrega un resumen en español, un informe por área y las pruebas de cada hallazgo. Los especialistas pueden abrir otros hilos cuando necesitan una segunda opinión.
 
-**[Instalar en Claude Code](#claude-code) · [Instalar en Codex](#codex) · [Usar Claude en la web](#claude-en-la-web) · [Ver las 10 revisiones](#las-10-revisiones)**
+**[Instalar en Claude Code](#claude-code) · [Instalar en Codex](#codex) · [Elegir el modo](#modos-de-auditoría) · [Ver las 10 revisiones](#las-10-revisiones) · [Actualizar](#actualizar-colmillo)**
 
 ## Cómo empezar
 
-Elige la herramienta que ya usas. Solo necesitas instalar Colmillo una vez. Después, abre la carpeta de tu app y pide la revisión en el chat.
+Necesitas una versión de Claude Code o Codex que permita usar subagentes. Un subagente es otro asistente que se encarga de una parte del trabajo en su propio hilo. Si solo quieres conocer el estado de tu app, agrega `solo lectura` al comando.
 
 ### Claude Code
 
@@ -22,7 +25,7 @@ Pega este comando en el chat de Claude Code.
 /plugin install colmillo --marketplace kaizentrick/colmillo
 ```
 
-Cuando termine, escribe `/reload-plugins` o inicia una sesión nueva. Luego pega esto.
+Cuando termine, escribe `/reload-plugins` o inicia una sesión nueva. Después, abre tu proyecto y pega esto.
 
 ```text
 /colmillo:auditar
@@ -30,14 +33,14 @@ Cuando termine, escribe `/reload-plugins` o inicia una sesión nueva. Luego pega
 
 ### Codex
 
-Si usas la app de Codex, puedes pedirle que instale el paquete. Copia este mensaje en el chat.
+Si usas la app de Codex, copia este mensaje en el chat para instalar Colmillo.
 
 ```text
-Instala el plugin Colmillo de https://github.com/kaizentrick/colmillo para mi usuario. Usa la CLI de Codex para agregar kaizentrick/colmillo como marketplace e instalar colmillo@kaizentrick-es. Si ya lo tengo, verifica que esté activo. Confirma que aparece la skill colmillo:auditar. No cambies mi proyecto.
+Instala el plugin Colmillo de https://github.com/kaizentrick/colmillo para mi usuario. Usa la CLI de Codex para agregar kaizentrick/colmillo como marketplace e instalar colmillo@kaizentrick-es. Verifica que esté disponible colmillo:auditar. No modifiques mi proyecto.
 ```
 
 <details>
-<summary>Si usas Codex desde la terminal, ejecuta estos dos comandos</summary>
+<summary>Si usas la terminal, ejecuta estos dos comandos</summary>
 
 ```sh
 codex plugin marketplace add kaizentrick/colmillo
@@ -46,7 +49,7 @@ codex plugin add colmillo@kaizentrick-es
 
 </details>
 
-Abre una conversación en tu proyecto y pega esto. Si la skill aún no aparece, reinicia Codex.
+Abre una conversación en tu proyecto y pega esto. Si todavía no aparece la skill, reinicia Codex.
 
 ```text
 $colmillo:auditar
@@ -54,21 +57,47 @@ $colmillo:auditar
 
 ### Claude en la web
 
-1. [Descarga Colmillo para Claude](https://github.com/kaizentrick/colmillo/releases/download/v1.1.0/colmillo.zip). Deja el ZIP tal como está.
-2. En [Plugins de Claude](https://claude.ai/plugins), elige **Añadir → Subir plugin** (*Add → Upload plugin*) y selecciona el ZIP. Si tu cuenta solo ofrece subir una skill, usa [la auditoría individual](https://github.com/kaizentrick/colmillo/releases/download/v1.1.0/auditar.zip).
-3. Abre un chat, comparte lo que quieras revisar y escribe «Usa Colmillo para revisar mi app. Explícame qué mejorarías primero y por qué».
+Puedes [descargar el plugin](https://github.com/kaizentrick/colmillo/releases/download/v2.0.0/colmillo.zip) o [solo la guía de auditoría](https://github.com/kaizentrick/colmillo/releases/download/v2.0.0/auditar.zip). Sube el ZIP correspondiente sin descomprimir desde [Plugins de Claude](https://claude.ai/plugins). Si tu cuenta solo admite skills individuales, elige la segunda opción.
 
-Claude en la web solo puede revisar lo que le compartas o pueda abrir. Puedes empezar con capturas sin datos personales, un enlace público o archivos del proyecto. Evita subir contraseñas, claves o información de clientes.
+La disponibilidad de hilos independientes depende de la herramienta. Si el chat no puede crearlos, Colmillo te lo dirá. Para usar la revisión coordinada, abre el proyecto en Claude Code o Codex con subagentes habilitados. Las guías especializadas también se pueden usar por separado.
 
-## Qué vas a recibir
+## Modos de auditoría
 
-Colmillo te explica qué revisó, qué funcionó y qué le dio motivos para recomendar un cambio. Ordena hasta tres prioridades por su efecto en las personas que usan tu app. Si falta información para confirmar un problema, te dice cómo comprobarlo.
+| Modo | Cómo trabaja | Cuándo elegirlo |
+| --- | --- | --- |
+| **Rápida** | Un auditor revisa el recorrido principal sin modificar nada. | Quieres una primera impresión con menor consumo. |
+| **Completa** · predeterminada | Un auditor general, un especialista por área aplicable y verificación independiente de los puntos prioritarios. | Quieres saber cómo está tu proyecto y por dónde empezar. |
+| **Profunda** | Además de la completa, otros hilos intentan reproducir o descartar cada hallazgo y repiten los recorridos críticos. | Quieres comprobar a fondo las conclusiones y puedes dedicar más tiempo y uso de tu plan. |
 
-**Prueba con una app de citas ficticia**
+Para cambiar de modo, escribe `rápida` o `profunda` después del comando. Por ejemplo, `/colmillo:auditar rápida` o `$colmillo:auditar profunda solo lectura`. Si omites el modo, se usa la completa.
 
-> El formulario dice «Cita confirmada» incluso cuando ya no hay lugares. Una persona podría ir hasta el negocio sin tener cita. Empezaría por mostrar la respuesta real del sistema y conservar el correo cuando falle el envío. Para comprobarlo, simula tres casos distintos. La solicitud queda pendiente, se agotan los lugares o falla el servicio.
+### Qué te entrega
 
-Tú decides si quieres aplicar algún cambio. Puedes pedirle al asistente que corrija solo el primer punto, lo pruebe y te enseñe el resultado antes de publicar.
+- **Por dónde empezar.** Hasta tres prioridades, qué efecto tienen en quienes usan tu app y cómo comprobar si se resolvieron.
+- **Un informe por área.** Qué se revisó, qué funcionó, qué falló, dónde se vio y qué queda por comprobar. Si un área no aplica o falta información, verás el motivo.
+- **El estado de los cambios.** Qué se corrigió, qué llegó a la rama principal de tu proyecto y qué sigue pendiente de una decisión.
+
+Las revisiones se reparten en tandas. Si un especialista necesita ayuda y no puede abrir otro hilo directamente, el coordinador puede abrirlo por él. El primer hilo solo reparte el trabajo, reúne las respuestas y te las explica. Una captura puede servir para revisar lo visible. Medir tiempos o estimar dinero requiere más datos. Evita compartir claves, conversaciones privadas o información de clientes.
+
+## Correcciones de bajo riesgo
+
+En las modalidades completa y profunda, Colmillo puede corregir e integrar automáticamente mejoras de bajo riesgo en `main`, la rama principal del repositorio. Si ya diste permiso para ese proyecto y esa operación, no vuelve a pedirlo por cada cambio. Si falta, te pide una sola decisión sobre los candidatos encontrados. Instalar el plugin no autoriza publicaciones.
+
+Para dar permiso desde el inicio, usa el comando que corresponda al proyecto abierto.
+
+```text
+/colmillo:auditar corrige e integra en main los cambios de bajo riesgo
+```
+
+```text
+$colmillo:auditar corrige e integra en main los cambios de bajo riesgo
+```
+
+El corrector prepara un cambio aislado. Otro agente revisa el resultado y repite las pruebas. El integrador abre una solicitud de cambio (PR) por arreglo y la fusiona solo si pasan las comprobaciones. Recibes el enlace al PR y al cambio verificado en `main`.
+
+Cuando el riesgo es incierto, las pruebas fallan, hay objeciones o faltan permisos, la integración queda pendiente. Los cambios de acceso, pagos, datos, infraestructura o despliegues requieren otra decisión. La integración automática necesita un repositorio de GitHub.com con rama `main`, permisos de escritura, Python 3 y GitHub CLI configurada. La auditoría funciona sin esas herramientas de publicación.
+
+**Si quieres únicamente el diagnóstico**, usa `/colmillo:auditar solo lectura` o `$colmillo:auditar solo lectura`. Esa indicación prevalece aunque antes hayas dado permiso para integrar.
 
 ## Las 10 revisiones
 
@@ -121,31 +150,53 @@ Sustituye el nombre de la skill en los comandos anteriores y agrega la petición
 
 </details>
 
-## Alcance y permisos
-
-Colmillo usa las herramientas que ya tienes. Una captura permite revisar lo que se ve en pantalla. Para medir tiempos se necesita una ejecución o registros. Para calcular dinero hacen falta precios y consumo. Si no das acceso a GitHub, también puedes compartir una lista de pendientes sin información privada.
-
-La auditoría general no modifica el proyecto. Las revisiones especializadas pueden ayudarte a aplicar cambios si se lo pides. La instalación no concede acceso adicional a tus cuentas. Puedes limitar la revisión desde los permisos de tu herramienta.
+## Actualizar Colmillo
 
 <details>
-<summary>Instalar una sola skill o usarla en un único proyecto</summary>
+<summary>Ya uso Claude Code</summary>
 
-[Descarga el código del repositorio](https://github.com/kaizentrick/colmillo/archive/refs/heads/main.zip) y descomprímelo. En `plugins/colmillo/skills/` encontrarás una carpeta por skill. Copia la que te interese completa a `.claude/skills/` para Claude Code o a `.agents/skills/` para Codex, dentro de tu proyecto. Evita sobrescribir una carpeta existente.
+Ejecuta estos comandos en la terminal. Después abre una sesión nueva.
 
-Una skill suelta se usa sin el prefijo del plugin. Por ejemplo, `/auditar` en Claude Code o `$auditar` en Codex. Evita instalarla dos veces en la misma herramienta.
+```sh
+claude plugin marketplace update kaizentrick-es
+claude plugin update colmillo@kaizentrick-es
+```
 
 </details>
 
 <details>
-<summary>Si ya tenías la primera versión de Codex</summary>
+<summary>Ya uso Codex</summary>
 
-Las skills sueltas que ya instalaste conservan sus nombres. Si instalaste el plugin anterior `revisa@kaizentrick-es`, quítalo con `codex plugin remove revisa@kaizentrick-es`. Actualiza el catálogo con `codex plugin marketplace upgrade kaizentrick-es` e instala `codex plugin add colmillo@kaizentrick-es`.
+Para actualizar la instalación desde GitHub, ejecuta estos comandos en la terminal y abre una nueva conversación.
+
+```sh
+codex plugin marketplace upgrade kaizentrick-es
+codex plugin add colmillo@kaizentrick-es
+```
+
+Si instalaste la primera versión llamada `revisa`, quítala con `codex plugin remove revisa@kaizentrick-es` antes de seguir esos pasos.
+
+</details>
+
+<details>
+<summary>Quiero instalar una sola skill en mi proyecto</summary>
+
+[Descarga el repositorio](https://github.com/kaizentrick/colmillo/archive/refs/heads/main.zip) y descomprímelo. Copia la carpeta completa que te interese de `plugins/colmillo/skills/` a `.claude/skills/` para Claude Code o `.agents/skills/` para Codex, dentro del proyecto. Evita sobrescribir una carpeta existente.
+
+Una skill suelta se usa sin el prefijo del plugin. Por ejemplo, `/auditar` o `$auditar`. Si solo copias `auditar`, conserva las subcarpetas `references` y `scripts`. La auditoría individual usa instrucciones resumidas para las áreas que no tengan instalada su propia guía.
+
+</details>
+
+<details>
+<summary>Quiero revisar cómo funciona antes de instalarlo</summary>
+
+Puedes leer las [instrucciones del coordinador](plugins/colmillo/skills/auditar/SKILL.md), los [encargos a especialistas](plugins/colmillo/skills/auditar/references/equipo.md), el [protocolo de integración](plugins/colmillo/skills/auditar/references/integracion.md) y el [programa que valida y fusiona el PR](plugins/colmillo/skills/auditar/scripts/integrar.py). El programa solo intenta una fusión con la opción explícita `--integrar`. Puedes probar sus controles localmente con `python3 -B -m unittest discover -s tests`.
 
 </details>
 
 ## De dónde salió Colmillo
 
-KaizenTrick adaptó al español las diez ideas del [hilo de Theo](https://x.com/theo/status/2136193752117252340) y añadió la auditoría general para quienes prefieren empezar sin elegir una revisión. Theo atribuye la idea de rendimiento a [@tobi](https://x.com/theo/status/2136193758953976207).
+KaizenTrick adaptó al español las diez ideas del [hilo de Theo](https://x.com/theo/status/2136193752117252340) y añadió la auditoría coordinada para quienes prefieren empezar sin elegir una revisión. Theo atribuye la idea de rendimiento a [@tobi](https://x.com/theo/status/2136193758953976207).
 
 <details>
 <summary>Las diez publicaciones originales</summary>

@@ -1,7 +1,7 @@
 {
   "name": "colmillo",
-  "version": "1.1.0",
-  "description": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero.",
+  "version": "2.0.0",
+  "description": "Coordina una auditoría de tu app en español. Recibe un informe por área y, con tu autorización, integra en main las correcciones de bajo riesgo que superen las pruebas.",
   "author": {
     "name": "KaizenTrick"
   },

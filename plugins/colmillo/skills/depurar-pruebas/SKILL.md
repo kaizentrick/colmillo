@@ -7,6 +7,10 @@ description: Identifica pruebas inestables, redundantes o incapaces de detectar 
 
 Determina qué comportamiento protege cada prueba y cuánto tiempo cuesta. Empieza clasificando, sin borrar ni desactivar pruebas.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para intentar reproducir un fallo intermitente o demostrar que una prueba aparentemente redundante protege un caso distinto. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Registra versión, entorno, duración de la batería y tiempo total de integración continua (CI). Separa fallos del producto, del entorno y de la propia prueba. Busca fallos alternados sobre el mismo código y las mismas entradas.

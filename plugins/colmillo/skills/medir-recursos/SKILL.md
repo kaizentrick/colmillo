@@ -7,6 +7,10 @@ description: Investiga saturación de CPU, RAM y espacio de ejecución cuando va
 
 Averigua cuántas tareas útiles puede terminar el equipo a la vez sin degradar el trabajo de las demás. Empieza con un diagnóstico.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para contrastar consumo de memoria y concurrencia sin iniciar cargas que compitan con la medición. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Identifica tareas comparables del mismo proyecto. Revisa tiempos históricos y señales disponibles de falta de memoria, reinicios, espera de disco o competencia por CPU. Limita el historial a metadatos del proyecto. Si faltan registros, ofrece una medición local con datos de prueba.

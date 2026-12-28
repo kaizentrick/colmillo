@@ -7,6 +7,10 @@ description: Analiza flujos de integración continua (CI) para reducir la espera
 
 Mide por separado cuánto espera el equipo y cuántos recursos paga. Evalúa si es viable reducir la espera a la mitad o a una cuarta parte, sin prometer ese resultado.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para reconstruir las dependencias y contrastar cuánto tiempo se ahorraría con una distribución distinta. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Identifica los flujos y verificaciones obligatorios. Agrupa ejecuciones comparables por evento, plataforma y tamaño del cambio. Anota periodo, muestra, tasa de reintentos, cola, preparación, ejecución y tiempo hasta el último resultado requerido. Separa cancelaciones y fallos tempranos.

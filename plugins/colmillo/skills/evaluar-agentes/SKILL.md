@@ -7,6 +7,10 @@ description: Transforma errores recurrentes de un agente de programación en eva
 
 Una evaluación plantea una tarea al agente y comprueba el resultado con criterios observables. Distingue una mala decisión del agente de un problema de permisos, datos o entorno.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para intentar reproducir el fallo con datos ficticios sin revelarle el resultado que esperas. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo construir el caso
 
 1. Revisa los incidentes accesibles del proyecto que el usuario indicó. Agrupa por causa y consecuencia, separa los reintentos del mismo incidente y prioriza por gravedad y recurrencia. Si solo hay una anécdota, trátala como un caso inicial.

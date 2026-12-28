@@ -7,6 +7,10 @@ description: Investiga gastos de infraestructura vinculados a consultas, tráfic
 
 Relaciona una acción concreta con una unidad facturable y con la espera que percibe quien usa la aplicación. Empieza con un diagnóstico.
 
+## Trabajo con otros hilos
+
+Antes de recomendar un cambio, pide a un subagente independiente que intente refutar el ahorro previsto y detectar costos trasladados a otro servicio. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Identifica proveedor, periodo, consumo y modelo de cobro en fuentes autorizadas. Usa cifras agregadas. Si faltan tarifas o volúmenes, explica qué dato falta y avanza con unidades técnicas, sin inventar importes ni pedir facturas completas.

@@ -1,7 +1,7 @@
 {
   "name": "colmillo",
-  "version": "1.1.0",
-  "description": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero.",
+  "version": "2.0.0",
+  "description": "Coordina una auditoría de tu app en español. Recibe un informe por área y, con tu autorización, integra en main las correcciones de bajo riesgo que superen las pruebas.",
   "author": {
     "name": "KaizenTrick"
   },
@@ -18,14 +18,15 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Colmillo",
-    "shortDescription": "Revisa tu app y descubre qué conviene mejorar primero",
-    "longDescription": "Una revisión general de tu app y diez revisiones específicas en español. Descubre qué funciona, qué falla y qué conviene arreglar primero.",
+    "shortDescription": "Auditoría por áreas con agentes independientes",
+    "longDescription": "Coordina una auditoría de tu app en español. Recibe un informe por área y, con tu autorización, integra en main las correcciones de bajo riesgo que superen las pruebas.",
     "developerName": "KaizenTrick",
     "category": "Developer Tools",
     "capabilities": [
-      "Read"
+      "Read",
+      "Write"
     ],
-    "defaultPrompt": "Revisa mi app y explícame qué funciona, qué falla y qué conviene mejorar primero. No cambies nada.",
+    "defaultPrompt": "Coordina la auditoría completa de mi proyecto con Colmillo. Reparte las revisiones entre subagentes y explícame las prioridades y el resultado por área.",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }

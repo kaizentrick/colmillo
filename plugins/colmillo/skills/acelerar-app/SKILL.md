@@ -7,6 +7,10 @@ description: Localiza y mide cuellos de botella que afectan a quien usa una apli
 
 Elige una acción observable y define su inicio y su final. Por ejemplo, desde que alguien abre el catálogo hasta que puede seleccionar un producto. Trata una mejora de 10 veces como una hipótesis que puedes descartar.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para medir de forma independiente el tramo más lento y otro para contrastar una explicación alternativa. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Define el escenario, dispositivo, versión, volumen de datos y métrica. Separa arranque en frío y uso con caché. Establece una referencia repetible en un entorno de prueba. Si solo tienes código, entrega hipótesis con instrucciones de medición y evita presentar tiempos inventados.

@@ -7,6 +7,10 @@ description: Cuantifica el tiempo que los agentes pasan esperando búsquedas, co
 
 Busca qué parte del tiempo de una sesión se puede recuperar. Una llamada muy lenta que corre en segundo plano puede importar menos que una espera breve repetida cien veces.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para reconstruir los intervalos de espera y contrastar si realmente bloquean el siguiente paso. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Cómo investigar
 
 1. Delimita proyecto, periodo y sesiones accesibles. Usa nombres de operaciones, marcas de inicio y fin, estado y dependencias. Excluye argumentos sensibles, respuestas privadas, texto de conversaciones y pausas humanas. Si faltan tiempos, identifica qué habría que instrumentar.

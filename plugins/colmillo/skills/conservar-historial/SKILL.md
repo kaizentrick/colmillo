@@ -7,6 +7,10 @@ description: Revisa la retención de sesiones de agentes de programación por he
 
 Compara la política de cada herramienta con el plazo solicitado. Si falta una meta, usa seis meses de calendario como referencia para el diagnóstico. Tener más historial también aumenta la exposición de datos y el uso de disco.
 
+## Trabajo con otros hilos
+
+Puedes abrir un subagente para contrastar las opciones de una herramienta concreta sin enviarle conversaciones ni otros datos del perfil. Si participas en una auditoría de Colmillo, conserva el modo de solo lectura, respeta los cupos y devuelve al coordinador las comprobaciones que no puedas delegar. Los apoyos también pueden abrir hilos para preguntas distintas dentro de esos límites.
+
 ## Qué revisar
 
 1. Delimita los equipos, perfiles y agentes que el usuario indicó y a los que tienes acceso. Distingue sesiones locales, historial de comandos y conversaciones sincronizadas. Un ajuste local puede afectar solo una de esas fuentes.

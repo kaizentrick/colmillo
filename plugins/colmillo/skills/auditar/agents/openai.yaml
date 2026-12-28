@@ -1,4 +1,4 @@
 interface:
-  display_name: "Auditar mi app"
-  short_description: "Descubre qué funciona y qué conviene mejorar primero"
-  default_prompt: "$auditar Revisa mi proyecto y explícame en palabras sencillas qué conviene mejorar primero. No cambies nada."
+  display_name: "Auditar con Colmillo"
+  short_description: "Coordina agentes y recibe un informe por área"
+  default_prompt: "$auditar Coordina la auditoría completa con subagentes y explícame qué mejorar primero y qué encontró cada área."
